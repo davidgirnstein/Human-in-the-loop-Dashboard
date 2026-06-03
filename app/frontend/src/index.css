@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Globale Defaults ---------------------------------------------------- */
+html, body, #root {
+  height: 100%;
+}
+
+/* Dezente Scrollbars – passen zur ruhigen Ästhetik */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 6px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* --- Reusable Components (Tailwind @apply) ------------------------------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2
+           text-sm font-medium rounded-md border
+           transition-colors duration-75
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink-900 text-white border-ink-900 hover:bg-ink-800;
+  }
+  .btn-success {
+    @apply btn bg-success text-white border-success hover:brightness-95;
+  }
+  .btn-warn {
+    @apply btn bg-warn text-white border-warn hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-ink-800 border-ink-200 hover:bg-ink-100;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium border;
+  }
+  .chip-pending  { @apply chip bg-amber-50  text-amber-800 border-amber-200; }
+  .chip-approved { @apply chip bg-emerald-50 text-emerald-800 border-emerald-200; }
+  .chip-revision { @apply chip bg-rose-50   text-rose-800   border-rose-200; }
+
+  .card {
+    @apply bg-white border border-ink-200 rounded-lg shadow-subtle;
+  }
+
+  .input, .select, .textarea {
+    @apply w-full px-3 py-2 rounded-md border border-ink-200 bg-white
+           text-sm text-ink-900 placeholder-ink-400
+           focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent;
+  }
+}

@@ -1,0 +1,25 @@
+# env – keep .env.example tracked (public template), but never commit real secrets
+.env
+.env.*.local
+
+# OS
+.DS_Store
+
+# Node
+node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Daten
+media/*
+!media/.gitkeep
+Anleitung
